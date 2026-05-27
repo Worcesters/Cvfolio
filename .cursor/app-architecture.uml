@@ -1,0 +1,19 @@
+@startuml
+title COMPUTE - Django + AngularJS
+
+package "Client" {
+  [AngularJS SPA] as angular
+}
+
+package "Django" {
+  [LandingPageView] as view
+  [LandingContentAPIView] as api
+  [get_landing_page_content] as selector
+}
+
+angular --> view : GET /
+angular --> api : GET /api/v1/landing/
+api --> selector : read
+view --> angular : index.html + static
+
+@enduml

@@ -1,0 +1,579 @@
+<!-- Navigation -->
+<header
+  class="fixed z-50 transition-all duration-500"
+  ng-class="vm.isScrolled ? 'top-4 left-4 right-4' : 'top-0 left-0 right-0'"
+>
+  <nav
+    class="mx-auto transition-all duration-500"
+    ng-class="(vm.isScrolled || vm.isMobileMenuOpen) ? 'bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]' : 'bg-transparent max-w-[1400px]'"
+  >
+    <div class="flex items-center justify-between transition-all duration-500 px-6 lg:px-8" ng-class="vm.isScrolled ? 'h-14' : 'h-20'">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="font-display tracking-tight transition-all duration-500" ng-class="vm.isScrolled ? 'text-xl text-foreground' : 'text-2xl text-white'">{{vm.data.brand.name}}</span>
+        <span class="font-mono transition-all duration-500" ng-class="vm.isScrolled ? 'text-[10px] mt-0.5 text-muted-foreground' : 'text-xs mt-1 text-white/60'">{{vm.data.brand.suffix}}</span>
+      </a>
+      <div class="hidden md:flex items-center gap-12">
+        <a ng-repeat="link in vm.data.navigation.links" ng-href="{{link.href}}" class="text-sm transition-colors duration-300 relative group" ng-class="vm.isScrolled ? 'text-foreground/70 hover:text-foreground' : 'text-white/70 hover:text-white'">
+          {{link.name}}
+          <span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full" ng-class="vm.isScrolled ? 'bg-foreground' : 'bg-white'"></span>
+        </a>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        <a ng-href="{{vm.data.navigation.signInHref}}" target="_blank" rel="noopener" ng-class="vm.isScrolled ? 'text-xs text-foreground/70 hover:text-foreground' : 'text-sm text-white/70 hover:text-white'" class="transition-all duration-500">{{vm.data.navigation.signInLabel}}</a>
+        <a ng-href="{{vm.data.navigation.ctaHref}}" class="rounded-full transition-all duration-500 inline-flex items-center justify-center" ng-class="vm.isScrolled ? 'bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-xs' : 'bg-white hover:bg-white/90 text-black px-6 py-2 text-sm'">{{vm.data.navigation.ctaLabel}}</a>
+      </div>
+      <button type="button" class="md:hidden p-2 transition-colors duration-500" ng-class="vm.isScrolled || vm.isMobileMenuOpen ? 'text-foreground' : 'text-white'" ng-click="vm.toggleMobileMenu()" aria-label="Toggle menu">
+        <svg ng-if="!vm.isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg ng-if="vm.isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="md:hidden fixed inset-0 bg-background z-40 transition-all duration-500" ng-class="vm.isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'" style="top:0">
+    <div class="flex flex-col h-full px-8 pt-28 pb-8">
+      <div class="flex-1 flex flex-col justify-center gap-8">
+        <a ng-repeat="link in vm.data.navigation.links" ng-href="{{link.href}}" ng-click="vm.closeMobileMenu()" class="text-5xl font-display text-foreground hover:text-muted-foreground transition-all duration-500" ng-style="{'transition-delay': vm.isMobileMenuOpen ? ($index * 75) + 'ms' : '0ms'}" ng-class="vm.isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">{{link.name}}</a>
+      </div>
+      <div class="flex gap-4 pt-8 border-t border-foreground/10" ng-class="vm.isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'" ng-style="{'transition-delay': vm.isMobileMenuOpen ? '300ms' : '0ms'}">
+        <a ng-href="{{vm.data.navigation.signInHref}}" class="flex-1 rounded-full h-14 text-base border border-foreground/20 flex items-center justify-center" ng-click="vm.closeMobileMenu()">{{vm.data.navigation.signInLabel}}</a>
+        <a ng-href="{{vm.data.navigation.ctaHref}}" class="flex-1 bg-foreground text-background rounded-full h-14 text-base flex items-center justify-center" ng-click="vm.closeMobileMenu()">{{vm.data.navigation.ctaLabel}}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
+  <div class="absolute inset-0 z-0">
+    <video autoplay muted loop playsinline aria-hidden="true" class="w-full h-full object-cover object-center opacity-80">
+      <source ng-src="{{vm.data.hero.videoUrl}}" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60"></div>
+  </div>
+  <div class="absolute inset-0 z-[2] overflow-hidden pointer-events-none opacity-20">
+    <div ng-repeat="i in [0,1,2,3,4,5,6,7]" class="absolute h-px bg-white/10" ng-style="{'top': (12.5 * (i + 1)) + '%', 'left': 0, 'right': 0}"></div>
+    <div ng-repeat="i in [0,1,2,3,4,5,6,7,8,9,10,11]" class="absolute w-px bg-white/10" ng-style="{'left': (8.33 * (i + 1)) + '%', 'top': 0, 'bottom': 0}"></div>
+  </div>
+  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
+    <div class="lg:max-w-[55%]">
+      <div class="mb-8 transition-all duration-700 opacity-100 translate-y-0">
+        <span class="inline-flex items-center gap-3 text-sm font-mono text-white/60">
+          <span class="w-8 h-px bg-white/30"></span>
+          {{vm.data.hero.eyebrow}}
+        </span>
+      </div>
+      <div class="mb-12">
+        <h1 class="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white">
+          <span class="block whitespace-nowrap">{{vm.data.hero.headline[0]}}</span>
+          <span class="block whitespace-nowrap">{{vm.data.hero.headline[1]}}
+            <span class="relative inline-block">
+              <blur-word word="vm.data.hero.rotatingWords[vm.wordIndex]" trigger="vm.wordIndex"></blur-word>
+            </span>
+          </span>
+        </h1>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-12 left-0 right-0 px-6 lg:px-12 opacity-100">
+    <div class="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
+      <div ng-repeat="stat in vm.data.hero.stats" class="flex flex-col gap-2">
+        <span class="text-3xl lg:text-4xl font-display text-white">{{stat.value}}</span>
+        <span class="text-xs text-white/50 leading-tight">{{stat.label}}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" section-visible="vm.featuresVisible" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="relative mb-24 lg:mb-32">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+            <span class="w-12 h-px bg-foreground/30"></span>
+            {{vm.data.features.eyebrow}}
+          </span>
+          <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000" ng-class="vm.featuresVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+            {{vm.data.features.title[0]}}<br>
+            <span class="text-muted-foreground">{{vm.data.features.title[1]}}</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-4">
+          <p class="text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200" ng-class="vm.featuresVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">{{vm.data.features.subtitle}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-4 lg:gap-6">
+      <div class="lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group flex">
+        <div class="relative flex-1 p-8 lg:p-12 bg-black transition-all duration-700" ng-class="vm.featuresVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'">
+          <canvas particle-canvas class="absolute inset-0 pointer-events-auto" style="width:100%;height:100%"></canvas>
+          <div class="relative z-10" ng-init="feature = vm.data.features.items[0]">
+            <span class="font-mono text-sm text-muted-foreground">{{feature.number}}</span>
+            <h3 class="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">{{feature.title}}</h3>
+            <p class="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">{{feature.description}}</p>
+            <div>
+              <span class="text-5xl lg:text-6xl font-display">{{feature.stats.value}}</span>
+              <span class="block text-sm text-muted-foreground font-mono mt-2">{{feature.stats.label}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden landing-media">
+          <img ng-src="{{vm.data.features.imageUrl}}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)">
+          <div class="landing-media-fade absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works" section-visible="vm.howVisible" class="relative py-24 lg:py-32 text-white overflow-hidden" style="background-color:oklch(0.09 0.01 260)">
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/[0.02] blur-[100px] pointer-events-none"></div>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="relative mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
+      <div class="overflow-hidden pb-0 lg:pb-32">
+        <div class="transition-all duration-1000" ng-class="vm.howVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'">
+          <span class="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-8">
+            <span class="w-12 h-px bg-white/20"></span>
+            {{vm.data.howItWorks.eyebrow}}
+          </span>
+        </div>
+        <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.85] transition-all duration-1000 delay-100" ng-class="vm.howVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'">
+          <span class="block">{{vm.data.howItWorks.title[0]}}</span>
+          <span class="block text-white/30">{{vm.data.howItWorks.title[1]}}</span>
+          <span class="block text-white/10">{{vm.data.howItWorks.title[2]}}</span>
+        </h2>
+      </div>
+      <div class="relative h-[320px] lg:h-[640px] overflow-hidden landing-media">
+        <img ng-src="{{vm.data.howItWorks.treeImageUrl}}" alt="" aria-hidden="true" class="absolute bottom-0 left-0 w-full h-full object-contain object-bottom z-[1]">
+        <div class="landing-media-fade absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[oklch(0.09_0.01_260)] to-transparent"></div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-4">
+      <button type="button" ng-repeat="step in vm.data.howItWorks.steps" ng-click="vm.setActiveStep($index)" class="relative text-left p-8 lg:p-12 border transition-all duration-500 bg-[#000000]" ng-class="vm.activeStep === $index ? 'border-white/60' : 'border-white/25 hover:border-white/50'">
+        <div class="flex items-center gap-4 mb-8">
+          <span class="text-4xl font-display transition-colors duration-300" ng-class="vm.activeStep === $index ? 'text-[#eca8d6]' : 'text-white/20'">{{step.number}}</span>
+          <div class="flex-1 h-px bg-white/10 overflow-hidden">
+            <div ng-if="vm.activeStep === $index" class="h-full bg-[#eca8d6]/50 animate-progress"></div>
+          </div>
+        </div>
+        <h3 class="text-3xl lg:text-4xl font-display mb-2">{{step.title}}</h3>
+        <span class="text-xl text-white/40 font-display block mb-6">{{step.subtitle}}</span>
+        <p class="text-white/60 leading-relaxed transition-opacity duration-300" ng-class="vm.activeStep === $index ? 'opacity-100' : 'opacity-60'">{{step.description}}</p>
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-[#eca8d6] transition-transform duration-500 origin-left" ng-class="vm.activeStep === $index ? 'scale-x-100' : 'scale-x-0'"></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Infrastructure -->
+<section id="infra" section-visible="vm.infraVisible" class="relative py-32 lg:py-40 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-20">
+      <span class="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700" ng-class="vm.infraVisible ? 'opacity-100' : 'opacity-0'">
+        <span class="w-12 h-px bg-foreground/20"></span>
+        {{vm.data.infrastructure.eyebrow}}
+      </span>
+      <div class="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
+        <div class="w-48 lg:w-72 xl:w-80 shrink-0 landing-media">
+          <img ng-src="{{vm.data.infrastructure.globeImageUrl}}" alt="Global network sphere" class="w-full h-full object-contain object-center">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000" ng-class="vm.infraVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+            {{vm.data.infrastructure.title[0]}}<br>
+            <span class="text-muted-foreground">{{vm.data.infrastructure.title[1]}}</span>
+          </h2>
+          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100" ng-class="vm.infraVisible ? 'opacity-100' : 'opacity-0'">{{vm.data.infrastructure.description}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 relative p-8 lg:p-12 border border-foreground/10 bg-foreground/[0.02] overflow-hidden transition-all duration-700" ng-class="vm.infraVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+        <div class="absolute inset-0 opacity-70">
+          <svg class="absolute inset-0 w-full h-full" style="pointer-events:none">
+            <line ng-repeat="i in [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]" class="connecting-line" ng-attr-x1="{{10 + (i % 5) * 20}}%" ng-attr-y1="{{10 + (($index / 5) | number:0) * 25}}%" ng-attr-x2="{{10 + ((i+1) % 5) * 20}}%" ng-attr-y2="{{10 + (((i+1) / 5) | number:0) * 25}}%" ng-style="{'animation-delay': (i * 0.15) + 's'}"></line>
+          </svg>
+          <div ng-repeat="i in [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]" class="absolute w-1.5 h-1.5 rounded-full bg-[#eca8d6]" ng-style="{'left': (10 + (i % 5) * 20) + '%', 'top': vm.infraDotTop(i) + '%', 'animation': 'pulse-dot 2s ease-in-out ' + (i * 0.1) + 's infinite'}"></div>
+        </div>
+        <div class="relative z-10">
+          <div class="flex items-baseline gap-2 mb-4">
+            <span class="text-8xl lg:text-[10rem] font-display leading-none">{{vm.data.infrastructure.mainStat.value}}</span>
+            <span class="text-2xl text-muted-foreground">{{vm.data.infrastructure.mainStat.label}}</span>
+          </div>
+          <p class="text-muted-foreground max-w-md">{{vm.data.infrastructure.mainStatDescription}}</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-6">
+            <div ng-repeat="stat in vm.data.infrastructure.sideStats" class="p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700" ng-class="vm.infraVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'" ng-style="{'transition-delay': (($index + 1) * 100) + 'ms'}">
+              <span class="text-5xl lg:text-6xl font-display">{{stat.value}}</span>
+              <span class="block text-sm text-muted-foreground mt-2">{{stat.label}}</span>
+            </div>
+      </div>
+    </div>
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 transition-all duration-1000 delay-300" ng-class="vm.infraVisible ? 'opacity-100' : 'opacity-0'">
+      <div ng-repeat="region in vm.data.infrastructure.regions" class="p-6 border transition-all duration-300" ng-class="vm.activeRegion === $index ? 'border-foreground/30 bg-foreground/[0.04]' : 'border-foreground/10'">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full transition-colors" ng-class="vm.activeRegion === $index ? 'bg-[#eca8d6]' : 'bg-foreground/20'"></span>
+          <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">{{region.status}}</span>
+        </div>
+        <span class="font-medium block mb-1">{{region.name}}</span>
+        <span class="text-sm text-muted-foreground">{{region.nodes}} nodes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Metrics -->
+<section section-visible="vm.metricsVisible" class="relative py-32 lg:py-40 overflow-hidden">
+  <canvas grid-canvas class="absolute inset-0 pointer-events-none" style="width:100%;height:100%"></canvas>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-20 lg:mb-32">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="flex items-center gap-2 px-3 py-1 bg-[#eca8d6]/10 text-[#eca8d6] text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-[#eca8d6] animate-pulse"></span>
+            LIVE
+          </span>
+          <span class="text-sm font-mono text-muted-foreground">{{vm.utcTime}}</span>
+        </div>
+            <h2 class="text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] transition-all duration-1000" ng-class="vm.metricsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+              {{vm.data.metrics.title[0]}}<br>
+              <span class="text-muted-foreground">{{vm.data.metrics.title[1]}}</span>
+            </h2>
+      </div>
+    </div>
+    <div class="w-full mb-0 landing-media">
+      <img ng-src="{{vm.data.metrics.graphImageUrl}}" alt="" aria-hidden="true" class="w-full h-auto object-cover">
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1 bg-foreground/[0.02] border border-foreground/10 p-10 lg:p-14 transition-all duration-700" ng-class="vm.metricsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'">
+        <div class="text-4xl md:text-5xl lg:text-6xl font-display tracking-tight mb-4 whitespace-nowrap overflow-hidden tabular-nums">
+          {{vm.formatMetric(vm.animatedMetrics.metric0 || 0)}}
+        </div>
+        <div class="mb-6"><canvas dot-graph-canvas color="white" height="36" style="width:100%"></canvas></div>
+        <div class="text-lg text-foreground mb-2">{{vm.data.metrics.items[0].label}}</div>
+        <div class="text-sm text-muted-foreground font-mono">{{vm.data.metrics.items[0].sublabel}}</div>
+      </div>
+      <div ng-repeat="metric in vm.data.metrics.items.slice(1)" class="bg-foreground/[0.02] border border-foreground/10 p-8 flex flex-col items-start justify-between gap-6 transition-all duration-700" ng-class="vm.metricsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'" ng-style="{'transition-delay': (($index + 1) * 100) + 'ms'}">
+        <div class="w-full">
+          <div class="text-sm text-muted-foreground font-mono mb-2">{{metric.sublabel}}</div>
+          <div class="text-base text-foreground mb-3">{{metric.label}}</div>
+          <canvas dot-graph-canvas ng-attr-color="{{$index === 0 ? 'green' : 'white'}}" height="24" style="width:100%"></canvas>
+        </div>
+        <div class="text-3xl md:text-4xl lg:text-5xl font-display tracking-tight w-full tabular-nums">
+          <span class="text-muted-foreground">{{metric.prefix}}</span>{{vm.animatedMetrics['metric' + ($index + 1)] || 0}}<span class="text-muted-foreground">{{metric.suffix}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted-foreground transition-all duration-1000 delay-500" ng-class="vm.metricsVisible ? 'opacity-100' : 'opacity-0'">
+      <span ng-repeat="model in vm.data.metrics.models" ng-class="$last ? 'text-foreground' : ''">{{model}}</span>
+    </div>
+  </div>
+</section>
+
+<!-- Integrations -->
+<section id="integrations" section-visible="vm.integrationsVisible" class="relative overflow-hidden">
+  <div class="relative z-10 pt-32 lg:pt-40 text-center">
+    <span class="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 justify-center transition-all duration-700" ng-class="vm.integrationsVisible ? 'opacity-100' : 'opacity-0'">
+      <span class="w-12 h-px bg-foreground/20"></span>
+      {{vm.data.integrations.eyebrow}}
+      <span class="w-12 h-px bg-foreground/20"></span>
+    </span>
+    <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000" ng-class="vm.integrationsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+      {{vm.data.integrations.title[0]}}<br>
+      <span class="text-muted-foreground">{{vm.data.integrations.title[1]}}</span>
+    </h2>
+    <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto transition-all duration-1000 delay-100" ng-class="vm.integrationsVisible ? 'opacity-100' : 'opacity-0'">{{vm.data.integrations.description}}</p>
+  </div>
+  <div class="relative left-1/2 -translate-x-1/2 w-screen -mt-16 landing-media">
+    <img ng-src="{{vm.data.integrations.bannerImageUrl}}" alt="" aria-hidden="true" class="w-full h-auto object-cover">
+  </div>
+  <div class="relative z-10 mt-0 lg:-mt-24 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+      <div ng-repeat="integration in vm.data.integrations.items" class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default" ng-class="[vm.hoveredIntegration === $index ? 'border-foreground bg-foreground/[0.04] scale-[1.02]' : 'border-foreground/10 hover:border-foreground/30', vm.integrationsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8']" ng-style="{'transition-delay': ($index * 30 + 300) + 'ms'}" ng-mouseenter="vm.integrationEnter($index, $event)" ng-mousemove="vm.integrationMove($event)" ng-mouseleave="vm.integrationLeave()">
+        <span ng-if="vm.hoveredIntegration === $index && vm.integrationMouse" class="pointer-events-none absolute inset-0 z-0" ng-style="{'background': 'radial-gradient(200px circle at ' + vm.integrationMouse.x + 'px ' + vm.integrationMouse.y + 'px, rgba(255,255,255,0.1) 0%, transparent 70%)'}"></span>
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5" ng-class="vm.hoveredIntegration === $index ? 'bg-foreground text-background' : 'bg-foreground/10 text-muted-foreground'">{{integration.category}}</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center transition-colors" ng-class="vm.hoveredIntegration === $index ? 'text-white' : 'text-foreground/60'" bind-html="vm.logoHtml(integration.name)"></div>
+        <span class="font-medium block">{{integration.name}}</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden">
+          <div class="h-full bg-foreground transition-all duration-500" ng-class="vm.hoveredIntegration === $index ? 'w-full' : 'w-0'"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-8 pt-12 border-t border-foreground/10 pb-32 lg:pb-40 transition-all duration-1000 delay-500" ng-class="vm.integrationsVisible ? 'opacity-100' : 'opacity-0'">
+      <div class="flex flex-wrap gap-12">
+        <div ng-repeat="stat in vm.data.integrations.stats" class="flex items-baseline gap-3">
+          <span class="text-3xl font-display">{{stat.value}}</span>
+          <span class="text-sm text-muted-foreground">{{stat.label}}</span>
+        </div>
+      </div>
+      <a ng-href="#integrations" class="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors">
+        {{vm.data.integrations.footerLink}} <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Security -->
+<section id="security" section-visible="vm.securityVisible" class="relative py-32 lg:py-40 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-20">
+      <span class="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700" ng-class="vm.securityVisible ? 'opacity-100' : 'opacity-0'">
+        <span class="w-12 h-px bg-foreground/20"></span>
+        {{vm.data.security.eyebrow}}
+      </span>
+      <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000" ng-class="vm.securityVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+        {{vm.data.security.title[0]}}<br>
+        <span class="text-muted-foreground">{{vm.data.security.title[1]}}</span>
+      </h2>
+      <p class="text-xl text-muted-foreground leading-relaxed max-w-2xl transition-all duration-1000 delay-100" ng-class="vm.securityVisible ? 'opacity-100' : 'opacity-0'">{{vm.data.security.description}}</p>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 relative p-8 lg:p-12 border border-foreground/10 min-h-[400px] overflow-hidden">
+        <div class="lg:hidden relative mb-8 h-56 w-full rounded-lg border border-foreground/10 overflow-hidden bg-black/40 landing-media">
+          <img ng-src="{{vm.data.security.features[vm.activeSecurity].image}}" alt="" class="absolute inset-0 w-full h-full object-contain object-center p-2">
+        </div>
+        <div class="absolute inset-0 pointer-events-none items-center justify-end hidden lg:flex">
+          <img ng-repeat="feature in vm.data.security.features" ng-src="{{feature.image}}" ng-attr-alt="{{feature.title}}" class="absolute h-[75%] w-[75%] max-w-2xl object-contain object-right transition-opacity duration-500" ng-style="{'opacity': vm.activeSecurity === $index ? 1 : 0}">
+        </div>
+        <div class="relative z-10 transition-all duration-700" ng-class="vm.securityVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+          <span class="font-mono text-sm text-muted-foreground">{{vm.data.security.highlightTitle}}</span>
+          <div class="mt-8">
+            <span class="text-7xl lg:text-8xl font-display">{{vm.data.security.highlightValue}}</span>
+            <span class="block text-muted-foreground mt-2">{{vm.data.security.highlightLabel}}</span>
+          </div>
+        </div>
+        <div class="absolute bottom-8 left-8 right-8 flex flex-wrap gap-2">
+          <span ng-repeat="cert in vm.data.security.certifications" class="px-3 py-1 border border-foreground/10 text-xs font-mono text-muted-foreground transition-all duration-500" ng-style="{'transition-delay': ($index * 100 + 300) + 'ms'}" ng-class="vm.securityVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">{{cert}}</span>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div ng-repeat="feature in vm.data.security.features" class="p-6 border transition-all duration-500 cursor-default" ng-class="[vm.activeSecurity === $index ? 'border-foreground/30 bg-foreground/[0.04]' : 'border-foreground/10', vm.securityVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8']" ng-style="{'transition-delay': ($index * 80) + 'ms'}" ng-mouseenter="vm.setActiveSecurity($index)" ng-click="vm.setActiveSecurity($index)">
+          <h3 class="font-medium mb-1">{{feature.title}}</h3>
+          <p class="text-sm text-muted-foreground">{{feature.description}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Developers -->
+<section id="developers" section-visible="vm.developersVisible" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute bottom-0 right-0 w-[55%] h-[85%] pointer-events-none landing-media">
+    <img ng-src="{{vm.data.developers.imageUrl}}" alt="" aria-hidden="true" class="relative z-[1] w-full h-full object-cover object-left-top">
+    <div class="landing-media-fade absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-background to-transparent"></div>
+    <div class="landing-media-fade absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-background to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-16 transition-all duration-700" ng-class="vm.developersVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+      <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+        <span class="w-8 h-px bg-foreground/30"></span>
+        {{vm.data.developers.eyebrow}}
+      </span>
+      <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
+        {{vm.data.developers.title[0]}}<br>
+        <span class="text-muted-foreground">{{vm.data.developers.title[1]}}</span>
+      </h2>
+    </div>
+    <div class="max-w-[50%] transition-all duration-700 delay-100" ng-class="vm.developersVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+      <p class="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">{{vm.data.developers.description}}</p>
+      <div class="grid grid-cols-2 gap-6">
+        <div ng-repeat="feature in vm.data.developers.features" ng-style="{'transition-delay': ($index * 50 + 200) + 'ms'}" class="transition-all duration-500" ng-class="vm.developersVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">
+          <h3 class="font-medium mb-1">{{feature.title}}</h3>
+          <p class="text-sm text-muted-foreground">{{feature.description}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials / Profil -->
+<section id="testimonials" section-visible="vm.testimonialsVisible" class="relative py-32 lg:py-40 bg-foreground text-background overflow-hidden">
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="flex items-center justify-between mb-20">
+      <div>
+        <span class="inline-flex items-center gap-3 text-sm font-mono text-background/40 mb-4">
+          <span class="w-12 h-px bg-background/20"></span>
+          {{vm.data.testimonials.eyebrow}}
+        </span>
+        <h2 class="text-4xl lg:text-5xl font-display transition-all duration-1000" ng-class="vm.testimonialsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">
+          {{vm.data.testimonials.title}}<span class="text-background/40">{{vm.data.testimonials.titleMuted}}</span>
+        </h2>
+      </div>
+      <div class="hidden lg:flex items-center gap-2">
+        <button type="button" ng-click="vm.prevTestimonial()" class="p-4 border border-background/20 hover:bg-background/10 transition-colors" aria-label="Previous">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" ng-click="vm.nextTestimonial()" class="p-4 border border-background/20 hover:bg-background/10 transition-colors" aria-label="Next">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20">
+      <div class="lg:col-span-7 relative">
+        <span class="absolute -left-4 -top-8 text-[200px] font-display text-background/5 leading-none select-none">&ldquo;</span>
+        <blockquote class="text-3xl lg:text-4xl xl:text-5xl font-display leading-[1.2] tracking-tight animate-fadeSlideIn">{{vm.activeTestimonialData().quote}}</blockquote>
+        <div class="mt-12 flex items-center gap-6">
+          <div class="w-14 h-14 rounded-full bg-background/10 flex items-center justify-center">
+            <span class="font-display text-xl">{{vm.activeTestimonialData().author.charAt(0)}}</span>
+          </div>
+          <div>
+            <p class="text-lg font-medium">{{vm.activeTestimonialData().author}}</p>
+            <p class="text-background/60">{{vm.activeTestimonialData().role}}, {{vm.activeTestimonialData().company}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex flex-col justify-center gap-6">
+        <div class="p-10 border border-background/20 bg-background/5 animate-fadeSlideIn">
+          <span class="text-7xl lg:text-8xl font-display block mb-4">{{vm.activeTestimonialData().metric.value}}</span>
+          <span class="text-lg text-background/60">{{vm.activeTestimonialData().metric.label}}</span>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" ng-repeat="t in vm.testimonialsList()" ng-click="vm.goTestimonial($index)" class="flex-1 h-1 bg-background/20 overflow-hidden">
+            <div class="h-full bg-background transition-all duration-300" ng-class="$index === vm.activeTestimonial ? 'w-full' : ($index < vm.activeTestimonial ? 'w-full opacity-50' : 'w-0')" ng-style="$index === vm.activeTestimonial ? {'animation': 'progress 8s linear forwards'} : {}"></div>
+          </button>
+        </div>
+        <div class="mt-4 pt-6 border-t border-background/10">
+          <span class="text-xs font-mono text-background/30 uppercase tracking-widest block mb-4">Expériences</span>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" ng-repeat="t in vm.testimonialsList()" ng-click="vm.goTestimonial($index)" class="px-4 py-2 text-sm border transition-all" ng-class="$index === vm.activeTestimonial ? 'border-background/40 text-background' : 'border-background/10 text-background/40 hover:border-background/30'">{{t.company}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" section-visible="vm.pricingVisible" class="relative py-32 lg:py-40">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-20">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8">
+          <span class="w-12 h-px bg-foreground/30"></span>
+          {{vm.data.pricing.eyebrow}}
+        </span>
+        <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000" ng-class="vm.pricingVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+          {{vm.data.pricing.title[0]}}<br>
+          <span class="text-stroke">{{vm.data.pricing.title[1]}}</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 relative p-0 h-96 lg:h-auto">
+        <div class="absolute inset-0 pointer-events-none landing-media">
+          <img ng-src="{{vm.data.pricing.whaleImageUrl}}" alt="" aria-hidden="true" class="w-full h-full object-contain object-center">
+        </div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-4 lg:gap-0">
+      <div ng-repeat="plan in vm.data.pricing.plans" class="relative bg-background border transition-all duration-700" ng-class="[plan.highlight ? 'border-foreground lg:-mx-2 lg:z-10 lg:scale-105' : 'border-foreground/10 lg:first:-mr-2 lg:last:-ml-2', vm.pricingVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12']" ng-style="{'transition-delay': ($index * 100) + 'ms'}">
+        <div ng-if="plan.highlight" class="absolute -top-4 left-8 right-8 flex justify-center">
+          <span class="inline-flex items-center gap-2 px-4 py-2 bg-foreground text-background text-xs font-mono uppercase tracking-widest">Principal</span>
+        </div>
+        <div class="p-8 lg:p-10">
+          <div class="mb-8 pb-8 border-b border-foreground/10">
+            <span class="font-mono text-xs text-muted-foreground">{{vm.planIndexLabel($index)}}</span>
+            <h3 class="text-2xl lg:text-3xl font-display mt-2">{{plan.name}}</h3>
+            <p class="text-sm text-muted-foreground mt-2">{{plan.description}}</p>
+          </div>
+          <div class="mb-8">
+            <span class="text-2xl lg:text-3xl font-display leading-tight break-all">{{plan.displayValue}}</span>
+          </div>
+          <ul class="space-y-3 mb-10">
+            <li ng-repeat="feature in plan.features" class="flex items-start gap-3 text-sm text-muted-foreground">
+              <span class="text-[#eca8d6] shrink-0">✓</span>
+              {{feature}}
+            </li>
+          </ul>
+          <a ng-href="{{plan.ctaHref}}" class="w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group" ng-class="plan.highlight ? 'bg-foreground text-background hover:bg-foreground/90' : 'border border-foreground/20 hover:border-foreground hover:bg-foreground/5'">
+            {{plan.cta}} <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 pt-12 border-t border-foreground/10 transition-all duration-1000 delay-500" ng-class="vm.pricingVisible ? 'opacity-100' : 'opacity-0'">
+      <div class="flex flex-wrap gap-6 text-sm text-muted-foreground">
+        <span ng-repeat="note in vm.data.pricing.footerNotes">✓ {{note}}</span>
+      </div>
+      <a ng-href="{{vm.data.pricing.footerLinkHref}}" class="text-sm underline underline-offset-4 hover:text-foreground transition-colors">{{vm.data.pricing.footerLink}}</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section section-visible="vm.ctaVisible" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="relative border border-foreground transition-all duration-1000" ng-class="vm.ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'" ng-mousemove="vm.ctaMouseMove($event)">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" ng-style="{'background': 'radial-gradient(600px circle at ' + vm.ctaMouse.x + '% ' + vm.ctaMouse.y + '%, rgba(0,0,0,0.15), transparent 40%)'}"></div>
+      <div class="relative z-10 px-8 lg:px-16 py-16 lg:py-24">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+          <div class="flex-1">
+            <h2 class="text-6xl md:text-7xl lg:text-[72px] font-display tracking-tight mb-8 leading-[0.95]">
+              {{vm.data.cta.title[0]}}<br>{{vm.data.cta.title[1]}}
+            </h2>
+            <p class="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">{{vm.data.cta.description}}</p>
+            <div class="flex flex-col sm:flex-row items-start gap-4">
+              <a ng-href="{{vm.data.cta.primaryHref}}" class="btn-primary h-14 px-8 text-base group">
+                {{vm.data.cta.primaryCta}}
+                <span class="ml-2 group-hover:translate-x-1 transition-transform inline-block">&rarr;</span>
+              </a>
+              <a ng-href="{{vm.data.cta.secondaryHref}}" class="btn-outline">{{vm.data.cta.secondaryCta}}</a>
+            </div>
+            <p class="text-sm text-muted-foreground mt-8 font-mono">{{vm.data.cta.note}}</p>
+          </div>
+          <div class="hidden lg:flex items-end justify-center w-[600px] h-[650px] -mr-16 landing-media">
+            <img ng-src="{{vm.data.cta.bridgeImageUrl}}" alt="" aria-hidden="true" class="w-full h-full object-contain object-bottom">
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-0 right-0 w-32 h-32 border-b border-l border-foreground/10"></div>
+      <div class="absolute bottom-0 left-0 w-32 h-32 border-t border-r border-foreground/10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative bg-black">
+  <div class="relative w-full h-[340px] md:h-[420px] overflow-hidden landing-media">
+    <img ng-src="{{vm.data.footer.bannerImageUrl}}" alt="" aria-hidden="true" class="w-full h-full object-cover object-center">
+    <div class="landing-media-fade absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent"></div>
+    <div class="landing-media-fade absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black/50 to-transparent"></div>
+    <div class="landing-media-fade absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black/50 to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
+        <div class="col-span-2">
+          <a href="#" class="inline-flex items-center gap-2 mb-6">
+            <span class="text-2xl font-display text-white">{{vm.data.brand.name}}</span>
+            <span class="text-xs text-white/40 font-mono">{{vm.data.brand.suffix}}</span>
+          </a>
+          <p class="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">{{vm.data.footer.tagline}}</p>
+          <div class="flex gap-6">
+            <a ng-repeat="link in vm.data.footer.social" ng-href="{{link.href}}" class="text-sm text-white/40 hover:text-white transition-colors">{{link.name}}</a>
+          </div>
+        </div>
+        <div ng-repeat="(title, links) in vm.data.footer.links">
+          <h3 class="text-sm font-medium text-white mb-6">{{title}}</h3>
+          <ul class="space-y-4">
+            <li ng-repeat="link in links">
+              <a ng-href="{{link.href}}" class="text-sm text-white/40 hover:text-white transition-colors inline-flex items-center gap-2">
+                {{link.name}}
+                <span ng-if="link.badge" class="text-xs px-2 py-0.5 bg-white text-black rounded-full">{{link.badge}}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-white/30">&copy; 2025 {{vm.data.brand.name}}. Tous droits réservés.</p>
+      <div class="flex items-center gap-4 text-sm text-white/30">
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#eca8d6]"></span>
+          {{vm.data.footer.statusLabel}}
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>

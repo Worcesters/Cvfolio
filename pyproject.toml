@@ -1,0 +1,26 @@
+[project]
+name = "compute-platform"
+version = "0.1.0"
+description = "Portfolio CV Jérémy DIDIER — Django + AngularJS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1,<6",
+    "djangorestframework>=3.15,<4",
+    "django-cors-headers>=4.6,<5",
+    "whitenoise>=6.8,<7",
+    "gunicorn>=26.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-django>=4.9,<5",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+python_files = ["test_*.py"]
+
+[tool.uv]
+package = false

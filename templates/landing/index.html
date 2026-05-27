@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" ng-app="computeApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jérémy DIDIER — Développeur Full stack</title>
+  <meta name="description" content="Portfolio CV de Jérémy DIDIER, développeur Full stack. Technology of our future. Python, Django, Angular.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+  <link rel="icon" href="{% static 'icon.svg' %}" type="image/svg+xml">
+</head>
+<body ng-controller="LandingController as vm" class="antialiased">
+  <div ng-if="vm.loading" class="min-h-screen flex items-center justify-center bg-background text-muted-foreground font-mono text-sm">
+    Chargement…
+  </div>
+  <main ng-if="!vm.loading" class="relative min-h-screen overflow-x-hidden" ng-include="'{% static 'partials/landing-main.html' %}'" ng-cloak></main>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="{% static 'js/landing/app.module.js' %}"></script>
+  <script src="{% static 'js/landing/landing.service.js' %}"></script>
+  <script src="{% static 'js/landing/integration-logos.service.js' %}"></script>
+  <script src="{% static 'js/landing/directives.js' %}"></script>
+  <script src="{% static 'js/landing/landing.controller.js' %}"></script>
+</body>
+</html>

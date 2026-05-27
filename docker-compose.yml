@@ -1,0 +1,38 @@
+services:
+  angular:
+    build:
+      context: .
+      dockerfile: docker/angular/Dockerfile
+    container_name: cv-angular-frontend
+    volumes:
+      - ./static:/app/static
+      - ./templates:/app/templates
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - ./tailwind.config.js:/app/tailwind.config.js
+    command: ["watch"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/django/Dockerfile
+    container_name: cv-django-web
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DJANGO_SECRET_KEY: docker-dev-insecure-key
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+    volumes:
+      - ./apps:/app/apps
+      - ./config:/app/config
+      - ./templates:/app/templates
+      - ./static:/app/static
+      - ./manage.py:/app/manage.py
+    command: >
+      sh -c "uv run python manage.py migrate --noinput &&
+             uv run python manage.py runserver 0.0.0.0:8000"
+    depends_on:
+      - angular
+    restart: unless-stopped
